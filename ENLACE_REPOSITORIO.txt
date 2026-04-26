@@ -1,0 +1,4 @@
+Repositorio local creado con Git.
+
+Cuando se publique en GitHub, reemplazar esta linea por el enlace:
+https://github.com/USUARIO/calificaciones-evidencias

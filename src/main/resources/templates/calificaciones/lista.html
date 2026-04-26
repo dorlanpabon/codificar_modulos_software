@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Calificaciones de evidencias</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main>
+	<div class="topbar">
+		<div>
+			<h1>Calificaciones de evidencias</h1>
+			<p>Sistema web para aprendices, instructores y evidencias SENA.</p>
+		</div>
+		<a class="button" th:href="@{/calificaciones/nueva}">Nueva calificacion</a>
+	</div>
+
+	<section class="panel">
+		<table>
+			<thead>
+			<tr>
+				<th>Aprendiz</th>
+				<th>Ficha</th>
+				<th>Evidencia</th>
+				<th>Instructor</th>
+				<th>Nota</th>
+				<th>Estado</th>
+				<th>Observaciones</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr th:each="calificacion : ${calificaciones}">
+				<td th:text="${calificacion.aprendiz.nombre}"></td>
+				<td th:text="${calificacion.aprendiz.ficha.numero}"></td>
+				<td>
+					<strong th:text="${calificacion.evidencia.codigo}"></strong><br>
+					<span th:text="${calificacion.evidencia.nombre}"></span>
+				</td>
+				<td th:text="${calificacion.instructor.nombre}"></td>
+				<td th:text="${calificacion.nota}"></td>
+				<td>
+					<span class="badge"
+							th:classappend="${calificacion.estado.name() == 'APROBADA'} ? ' ok' : ' bad'"
+							th:text="${calificacion.estado}"></span>
+				</td>
+				<td th:text="${calificacion.observaciones}"></td>
+			</tr>
+			</tbody>
+		</table>
+	</section>
+</main>
+</body>
+</html>

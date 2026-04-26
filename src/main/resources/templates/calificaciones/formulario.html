@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Nueva calificacion</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main>
+	<div class="topbar">
+		<h1>Nueva calificacion</h1>
+		<a class="button secondary" th:href="@{/calificaciones}">Volver</a>
+	</div>
+
+	<form class="panel" th:action="@{/calificaciones}" th:object="${calificacionForm}" method="post">
+		<div class="grid">
+			<div>
+				<label for="aprendizId">Aprendiz</label>
+				<select id="aprendizId" th:field="*{aprendizId}">
+					<option value="">Seleccione</option>
+					<option th:each="aprendiz : ${aprendices}" th:value="${aprendiz.id}"
+							th:text="${aprendiz.nombre + ' - Ficha ' + aprendiz.ficha.numero}"></option>
+				</select>
+				<div class="error" th:if="${#fields.hasErrors('aprendizId')}" th:errors="*{aprendizId}"></div>
+			</div>
+
+			<div>
+				<label for="instructorId">Instructor</label>
+				<select id="instructorId" th:field="*{instructorId}">
+					<option value="">Seleccione</option>
+					<option th:each="instructor : ${instructores}" th:value="${instructor.id}"
+							th:text="${instructor.nombre + ' - ' + instructor.especialidad}"></option>
+				</select>
+				<div class="error" th:if="${#fields.hasErrors('instructorId')}" th:errors="*{instructorId}"></div>
+			</div>
+
+			<div class="full">
+				<label for="evidenciaId">Evidencia</label>
+				<select id="evidenciaId" th:field="*{evidenciaId}">
+					<option value="">Seleccione</option>
+					<option th:each="evidencia : ${evidencias}" th:value="${evidencia.id}"
+							th:text="${evidencia.codigo + ' - ' + evidencia.nombre}"></option>
+				</select>
+				<div class="error" th:if="${#fields.hasErrors('evidenciaId')}" th:errors="*{evidenciaId}"></div>
+			</div>
+
+			<div>
+				<label for="nota">Nota</label>
+				<input id="nota" type="number" min="0" max="100" step="0.01" th:field="*{nota}">
+				<div class="error" th:if="${#fields.hasErrors('nota')}" th:errors="*{nota}"></div>
+			</div>
+
+			<div class="full">
+				<label for="observaciones">Observaciones</label>
+				<textarea id="observaciones" maxlength="500" th:field="*{observaciones}"></textarea>
+				<div class="error" th:if="${#fields.hasErrors('observaciones')}" th:errors="*{observaciones}"></div>
+			</div>
+		</div>
+
+		<div class="actions">
+			<button class="button" type="submit">Guardar calificacion</button>
+			<a class="button secondary" th:href="@{/calificaciones}">Cancelar</a>
+		</div>
+	</form>
+</main>
+</body>
+</html>
