@@ -17,6 +17,7 @@ Registrar calificaciones de evidencias entregadas por aprendices. El modulo rela
 
 El frontend esta construido con Thymeleaf, HTML y CSS propio:
 
+- `/login`: inicio de sesion con Spring Security.
 - `/calificaciones`: dashboard con promedio, totales y tabla de registros.
 - `/calificaciones/nueva`: formulario validado para registrar una calificacion.
 - `src/main/resources/static/css/app.css`: estilos responsive del modulo.
@@ -44,12 +45,15 @@ El repositorio `CalificacionRepository` usa `@EntityGraph` para cargar aprendiz,
 ## Ejecutar
 
 ```powershell
+$env:APP_LOGIN_USER='instructor'
+$env:APP_LOGIN_PASSWORD='Sena2026*'
 .\mvnw.cmd spring-boot:run
 ```
 
 Abrir:
 
 - Aplicacion: http://localhost:8080
+- Login: usuario `instructor`, clave `Sena2026*`
 - Consola H2: http://localhost:8080/h2-console
 
 Datos H2:

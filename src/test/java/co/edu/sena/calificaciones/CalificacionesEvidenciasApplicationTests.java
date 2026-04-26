@@ -11,14 +11,19 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+		"app.security.demo-user=instructor",
+		"app.security.demo-password=Sena2026*"
+})
 @AutoConfigureMockMvc
 class CalificacionesEvidenciasApplicationTests {
 
@@ -60,6 +65,7 @@ class CalificacionesEvidenciasApplicationTests {
 	}
 
 	@Test
+	@WithMockUser(username = "instructor", roles = "INSTRUCTOR")
 	void renderizaFrontendDeCalificaciones() throws Exception {
 		mockMvc.perform(get("/calificaciones"))
 				.andExpect(status().isOk())
@@ -68,5 +74,16 @@ class CalificacionesEvidenciasApplicationTests {
 		mockMvc.perform(get("/calificaciones/nueva"))
 				.andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Datos de evaluacion")));
+	}
+
+	@Test
+	void protegeModuloConLogin() throws Exception {
+		mockMvc.perform(get("/calificaciones"))
+				.andExpect(status().is3xxRedirection())
+				.andExpect(redirectedUrl("/login"));
+
+		mockMvc.perform(get("/login"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Inicio de sesion")));
 	}
 }
