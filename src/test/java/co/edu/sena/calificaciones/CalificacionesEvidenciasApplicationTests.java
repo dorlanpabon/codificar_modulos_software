@@ -10,10 +10,16 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
+@AutoConfigureMockMvc
 class CalificacionesEvidenciasApplicationTests {
 
 	@Autowired
@@ -30,6 +36,9 @@ class CalificacionesEvidenciasApplicationTests {
 
 	@Autowired
 	private EvidenciaRepository evidenciaRepository;
+
+	@Autowired
+	private MockMvc mockMvc;
 
 	@Test
 	void contextLoads() {
@@ -48,5 +57,16 @@ class CalificacionesEvidenciasApplicationTests {
 		calificacionService.registrarCalificacion(form);
 
 		assertThat(calificacionRepository.count()).isEqualTo(totalAntes + 1);
+	}
+
+	@Test
+	void renderizaFrontendDeCalificaciones() throws Exception {
+		mockMvc.perform(get("/calificaciones"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Promedio general")));
+
+		mockMvc.perform(get("/calificaciones/nueva"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Datos de evaluacion")));
 	}
 }

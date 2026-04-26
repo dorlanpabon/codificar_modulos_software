@@ -1,8 +1,10 @@
 package co.edu.sena.calificaciones.controller;
 
+import co.edu.sena.calificaciones.domain.Calificacion;
 import co.edu.sena.calificaciones.dto.CalificacionForm;
 import co.edu.sena.calificaciones.service.CalificacionService;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,7 +25,9 @@ public class CalificacionController {
 
 	@GetMapping
 	public String listar(Model model) {
-		model.addAttribute("calificaciones", calificacionService.listarCalificaciones());
+		List<Calificacion> calificaciones = calificacionService.listarCalificaciones();
+		model.addAttribute("calificaciones", calificaciones);
+		model.addAttribute("resumen", calificacionService.obtenerResumen(calificaciones));
 		return "calificaciones/lista";
 	}
 

@@ -2,13 +2,17 @@ package co.edu.sena.calificaciones.service;
 
 import co.edu.sena.calificaciones.domain.Aprendiz;
 import co.edu.sena.calificaciones.domain.Calificacion;
+import co.edu.sena.calificaciones.domain.EstadoCalificacion;
 import co.edu.sena.calificaciones.domain.Evidencia;
 import co.edu.sena.calificaciones.domain.Instructor;
 import co.edu.sena.calificaciones.dto.CalificacionForm;
+import co.edu.sena.calificaciones.dto.ResumenCalificaciones;
 import co.edu.sena.calificaciones.repository.AprendizRepository;
 import co.edu.sena.calificaciones.repository.CalificacionRepository;
 import co.edu.sena.calificaciones.repository.EvidenciaRepository;
 import co.edu.sena.calificaciones.repository.InstructorRepository;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,6 +53,28 @@ public class CalificacionService {
 	@Transactional(readOnly = true)
 	public List<Evidencia> listarEvidencias() {
 		return evidenciaRepository.findAllByOrderByCodigoAsc();
+	}
+
+	@Transactional(readOnly = true)
+	public ResumenCalificaciones obtenerResumen(List<Calificacion> calificaciones) {
+		long aprobadas = calificaciones.stream()
+				.filter(calificacion -> calificacion.getEstado() == EstadoCalificacion.APROBADA)
+				.count();
+		BigDecimal promedio = calificaciones.stream()
+				.map(Calificacion::getNota)
+				.reduce(BigDecimal.ZERO, BigDecimal::add);
+		if (!calificaciones.isEmpty()) {
+			promedio = promedio.divide(BigDecimal.valueOf(calificaciones.size()), 1, RoundingMode.HALF_UP);
+		}
+
+		return new ResumenCalificaciones(
+				aprendizRepository.count(),
+				instructorRepository.count(),
+				evidenciaRepository.count(),
+				calificaciones.size(),
+				aprobadas,
+				calificaciones.size() - aprobadas,
+				promedio);
 	}
 
 	@Transactional

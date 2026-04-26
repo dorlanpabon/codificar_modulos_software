@@ -13,6 +13,14 @@ Registrar calificaciones de evidencias entregadas por aprendices. El modulo rela
 - Evidencias.
 - Calificaciones.
 
+## Frontend
+
+El frontend esta construido con Thymeleaf, HTML y CSS propio:
+
+- `/calificaciones`: dashboard con promedio, totales y tabla de registros.
+- `/calificaciones/nueva`: formulario validado para registrar una calificacion.
+- `src/main/resources/static/css/app.css`: estilos responsive del modulo.
+
 ## Hibernate en el proyecto
 
 Hibernate se usa como proveedor JPA mediante `spring-boot-starter-data-jpa`.
@@ -68,6 +76,8 @@ src/main/java/co/edu/sena/calificaciones
 src/main/resources/templates
   calificaciones/lista.html
   calificaciones/formulario.html
+src/main/resources/static
+  css/app.css
 ```
 
 ## Versionamiento

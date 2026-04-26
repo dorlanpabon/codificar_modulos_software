@@ -4,18 +4,37 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Nueva calificacion</title>
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
 <main>
-	<div class="topbar">
-		<h1>Nueva calificacion</h1>
+	<nav class="navbar">
+		<a class="brand" th:href="@{/calificaciones}">
+			<span class="brand-mark">S</span>
+			<span>Califica SENA</span>
+		</a>
 		<a class="button secondary" th:href="@{/calificaciones}">Volver</a>
-	</div>
+	</nav>
+
+	<section class="hero compact">
+		<div>
+			<p class="eyebrow">Registro</p>
+			<h1>Nueva calificacion</h1>
+			<p class="lead">Capture la evidencia evaluada, el aprendiz, el instructor responsable y la nota obtenida.</p>
+		</div>
+	</section>
 
 	<form class="panel" th:action="@{/calificaciones}" th:object="${calificacionForm}" method="post">
-		<div class="grid">
+		<div class="section-title">
 			<div>
+				<h2>Datos de evaluacion</h2>
+				<p>Los campos obligatorios se validan antes de guardar.</p>
+			</div>
+		</div>
+
+		<div class="grid">
+			<div class="field">
 				<label for="aprendizId">Aprendiz</label>
 				<select id="aprendizId" th:field="*{aprendizId}">
 					<option value="">Seleccione</option>
@@ -25,7 +44,7 @@
 				<div class="error" th:if="${#fields.hasErrors('aprendizId')}" th:errors="*{aprendizId}"></div>
 			</div>
 
-			<div>
+			<div class="field">
 				<label for="instructorId">Instructor</label>
 				<select id="instructorId" th:field="*{instructorId}">
 					<option value="">Seleccione</option>
@@ -35,7 +54,7 @@
 				<div class="error" th:if="${#fields.hasErrors('instructorId')}" th:errors="*{instructorId}"></div>
 			</div>
 
-			<div class="full">
+			<div class="field full">
 				<label for="evidenciaId">Evidencia</label>
 				<select id="evidenciaId" th:field="*{evidenciaId}">
 					<option value="">Seleccione</option>
@@ -45,13 +64,14 @@
 				<div class="error" th:if="${#fields.hasErrors('evidenciaId')}" th:errors="*{evidenciaId}"></div>
 			</div>
 
-			<div>
+			<div class="field">
 				<label for="nota">Nota</label>
 				<input id="nota" type="number" min="0" max="100" step="0.01" th:field="*{nota}">
+				<small>Escala de 0 a 100. Desde 70 queda aprobada.</small>
 				<div class="error" th:if="${#fields.hasErrors('nota')}" th:errors="*{nota}"></div>
 			</div>
 
-			<div class="full">
+			<div class="field full">
 				<label for="observaciones">Observaciones</label>
 				<textarea id="observaciones" maxlength="500" th:field="*{observaciones}"></textarea>
 				<div class="error" th:if="${#fields.hasErrors('observaciones')}" th:errors="*{observaciones}"></div>
