@@ -45,8 +45,6 @@ El repositorio `CalificacionRepository` usa `@EntityGraph` para cargar aprendiz,
 ## Ejecutar
 
 ```powershell
-$env:APP_LOGIN_USER='instructor'
-$env:APP_LOGIN_PASSWORD='Sena2026*'
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -55,6 +53,13 @@ Abrir:
 - Aplicacion: http://localhost:8080
 - Login: usuario `instructor`, clave `Sena2026*`
 - Consola H2: http://localhost:8080/h2-console
+
+Opcionalmente puede cambiar el usuario demo antes de ejecutar:
+
+```powershell
+$env:APP_LOGIN_USER='instructor'
+$env:APP_LOGIN_PASSWORD='OtraClaveSegura*'
+```
 
 Datos H2:
 
